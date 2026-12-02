@@ -1,0 +1,479 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Simplices in a cube with a coordinate taking two values]{Simplices in a cube with a coordinate taking two
+values}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
+Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{52B12, 41A05, 52A40}
+\keywords{simplex, cube, interpolation projector, absorption index, homothety}
+
+\begin{abstract}
+For a simplex $S$ in the cube $Q_n$, let $\xi(S)$ be the absorption index of $Q_n$ by $S$ and $\|P_S\|$ the norm of
+the linear interpolation projector at the vertices of $S$. We show that if the vertices of $S$ take only two values in
+some coordinate, $m\ge(n+1)/2$ of them sharing one of the values, then $\xi(S)\ge1+(n+1)(m-1)/m$, and hence
+$\|P_S\|\ge3-2/m$. For simplices with vertices at vertices of the cube in even dimension $n$ this gives
+$\xi(S)\ge n+2/(n+2)$, which equals the minima $13/3$ and $25/4$ found by complete search by Nevskii and Ukhalov for
+$n=4$ and $n=6$; on the class of simplices with a two-valued coordinate it is attained in every even dimension. In
+$Q_4$ all the bounds are attained, so the values $7/3$ and $13/3$ of Nevskii and Ukhalov are the
+minima over all simplices with a coordinate taking two values, and a simplex optimal for either quantity takes at
+least three values in every coordinate; the same holds for $\xi$ in $Q_6$. In even dimension we also give a
+quantitative form of the parity argument of Nevskii and Ukhalov: if $\xi(S)$ is close to $n$, every coordinate has a
+vertex value far from both ends of its range.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+This paper concerns simplices inscribed in a cube and two classical measures of how well a simplex represents the
+cube. We first recall the two quantities and what is known about them in dimension four, then state the results.
+
+\subsection{The two quantities}
+Let $Q_n=[0,1]^n$ and let $S\subset Q_n$ be a nondegenerate simplex with vertices $x^{(1)},\dots,x^{(n+1)}$. Its
+barycentric coordinates $\lambda_1,\dots,\lambda_{n+1}$ are the affine functions on $\R^n$ with
+$\lambda_j(x^{(k)})=\delta_{jk}$; they satisfy $\sum_j\lambda_j=1$ and $\sum_j\lambda_j(x)x^{(j)}=x$. The
+interpolation projector $P_S\colon C(Q_n)\to C(Q_n)$ sends $f$ to the affine function
+$\sum_jf(x^{(j)})\lambda_j$, and its operator norm is
+\begin{equation}\label{eq:norm}
+\|P_S\|=\max_{x\in Q_n}\sum_{j=1}^{n+1}|\lambda_j(x)|=\max_{x\in\operatorname{ver}(Q_n)}\sum_{j=1}^{n+1}|\lambda_j(x)|
+\end{equation}
+\cite[(1.5), (1.6)]{NevskiiSurvey}; the second equality holds because the sum is a convex function of $x$. The
+absorption index $\xi(S)$ is the least $\sigma\ge1$ such that $Q_n$ is contained in the image of $S$ under the
+homothety with centre at the centre of gravity of $S$ and ratio $\sigma$. Nevskii proved
+\begin{equation}\label{eq:xi}
+\xi(S)=(n+1)\max_{1\le j\le n+1}\ \max_{x\in Q_n}\bigl(-\lambda_j(x)\bigr)+1
+\end{equation}
+\cite[(1.10)]{NevskiiSurvey}, and the comparison
+\begin{equation}\label{eq:compare}
+\xi(S)\le\frac{n+1}{2}\bigl(\|P_S\|-1\bigr)+1
+\end{equation}
+\cite[(1.7)]{NevskiiSurvey}. The comparison follows from \eqref{eq:norm} and \eqref{eq:xi}: since $\sum_j\lambda_j=1$,
+$\sum_j|\lambda_j(x)|=1+2\sum_j\max(0,-\lambda_j(x))\ge1+2\max_j(-\lambda_j(x))$. The extremal values are $\theta_n=\min\|P_S\|$ and $\xi_n=\min\xi(S)$ over simplices
+$S\subset Q_n$; the minima exist by compactness. Nevskii showed $\xi_n\ge n$ and $\theta_n\ge3-4/(n+1)$
+\cite[Corollaries~2.7 and 2.8]{NevskiiSurvey}; these results and many others on $\theta_n$ and $\xi_n$ are
+collected in his monograph \cite{Nevskii2012}. Both quantities are unchanged by an affine change of coordinates
+that maps the cube to a cube, so we may and often will work in $[-1,1]^n$ instead of $[0,1]^n$.
+
+\subsection{Dimension four}
+The exact values of $\theta_4$ and $\xi_4$ are unknown. The best upper bounds, both due to Nevskii and Ukhalov, are
+\begin{equation}\label{eq:upper}
+\theta_4\le\frac{3(4+\sqrt2)}{7}=2.3203\ldots,\qquad \xi_4\le\frac{19+5\sqrt{13}}{9}=4.1141\ldots
+\end{equation}
+(see \cite[\S\S3 and 4]{NU21} and \cite[\S2]{NevskiiSurvey}). In dimension six the best known upper bound is
+$\xi_6<6.0166$ \cite[\S2]{NevskiiSurvey}. In every even dimension the tree simplices of
+\cite[Proposition~3.2]{PerfectSimplices} have $\xi(S)=n+2/(n+2)$, and in every odd dimension they give
+$\xi_n=n$ \cite[Theorem~1.1]{PerfectSimplices}. For simplices whose vertices are vertices of the
+cube (\emph{$0/1$-simplices}) Nevskii and Ukhalov defined the analogous minima $\theta_n'$ and $\xi_n'$ and computed
+them for small $n$ \cite{NU01,NU21}. By a complete search over $0/1$-simplices in $Q_4$ they found
+\begin{equation}\label{eq:zeroone}
+\theta_4'=\frac73,\qquad \xi_4'=\frac{13}{3},
+\end{equation}
+both attained by the simplex $S^*$ with vertices $0$ and $\one-e_i$, $1\le i\le4$, where $\one=(1,1,1,1)$ and $e_i$
+is the $i$-th standard basis vector \cite[\S4]{NU01}, \cite[\S5]{NU21}. By \eqref{eq:upper} neither minimum is attained by a
+$0/1$-simplex.
+
+\subsection{Results}
+Say that a coordinate of $\R^n$ is \emph{two-valued} on $S$ if the vertices of $S$ have exactly two distinct values
+in that coordinate. The \emph{split} of such a coordinate is the pair $m\ge l$ of the numbers of vertices having
+each of the two values, so $m+l=n+1$. Every coordinate of a $0/1$-simplex is two-valued, and every coordinate of
+$S^*$ has split $3+2$. The class of simplices in $Q_4$ with one two-valued coordinate has fifteen free entries and the
+two values of that coordinate may lie anywhere in $[0,1]$. We prove that on this class the minima of $\|P_S\|$ and
+$\xi(S)$ are the values \eqref{eq:zeroone}.
+
+\begin{theorem}\label{thm:four}
+Let $S\subset Q_4$ be a simplex and suppose some coordinate is two-valued on $S$ with split $m+l$.
+\begin{enumerate}
+\item If the split is $3+2$, then $\|P_S\|\ge7/3$ and $\xi(S)\ge13/3$.
+\item If the split is $4+1$, then $\|P_S\|\ge5/2$ and $\xi(S)\ge19/4$.
+\end{enumerate}
+All four bounds are attained.
+\end{theorem}
+
+In particular \eqref{eq:zeroone} extends from the finite class of $0/1$-simplices to all simplices with a two-valued
+coordinate, with a proof that uses no search. Theorem~\ref{thm:four} is the case $n=4$ of a bound in every dimension,
+$\xi(S)\ge1+(n+1)(m-1)/m$ for a two-valued coordinate of split $m+l$ (Theorem~\ref{thm:prism} and
+\eqref{eq:cubebound}); the norm bounds follow from it by \eqref{eq:compare}. In even dimension the split of a
+two-valued coordinate is never balanced, and this gives the following.
+
+\begin{corollary}\label{cor:zeroone}
+Let $n$ be even. Every simplex $S\subset Q_n$ with a two-valued coordinate, in particular every $0/1$-simplex,
+satisfies
+\[
+\xi(S)\ge n+\frac{2}{n+2},\qquad \|P_S\|\ge3-\frac{4}{n+2}.
+\]
+Hence $\xi_n'\ge n+2/(n+2)$ and $\theta_n'\ge3-4/(n+2)$.
+\end{corollary}
+
+For $n=4$ the two bounds are the values \eqref{eq:zeroone}. For $n=6$ the first bound is $25/4$. Nevskii and Ukhalov
+gave a $0/1$-simplex with $\xi(S)=25/4$ \cite[Theorem~3]{NU01} and found by a complete search over about
+$6.8\cdot10^7$ simplices that this value is $\xi_6'$ \cite[\S4]{NU01}, \cite[\S5]{NU21}; with
+Corollary~\ref{cor:zeroone} the equality $\xi_6'=25/4$ follows without the search. The norm bound $5/2$ is below their
+value $\theta_6'=3$. The parity argument of Nevskii and Ukhalov, recalled below, gives
+$\xi_n'>n$ for even $n$; Corollary~\ref{cor:zeroone} gives the size of the gap, and the size is exact for $n=4$ and
+$n=6$. On the class of all simplices with a two-valued coordinate the first bound is attained in every even
+dimension: the tree simplices of \cite[Proposition~3.2]{PerfectSimplices}, which lie in $[-1,1]^n$, have
+$\xi(S)=n+2/(n+2)$, and the coordinate indexed by the root of the tree takes the values $\pm1$ with split
+$(n+2)/2+n/2$. Combining Theorem~\ref{thm:four} and Corollary~\ref{cor:zeroone} with the upper bounds above gives the
+following.
+
+\begin{corollary}\label{cor:three}
+If $S\subset Q_4$ satisfies $\|P_S\|<7/3$ or $\xi(S)<13/3$, or $S\subset Q_6$ satisfies $\xi(S)<25/4$, then the
+vertices of $S$ have at least three distinct values in every coordinate. In particular this holds for every simplex
+attaining $\theta_4$, $\xi_4$ or $\xi_6$.
+\end{corollary}
+
+Whether $\xi_n=n$ for some even $n$ is open \cite[\S5]{NU21}. Nevskii and Ukhalov showed that a simplex with
+$\xi(S)=n$ has its centre of gravity at the centre of the cube \cite{NU17}, and deduced by a parity argument that for
+even $n$ no $0/1$-simplex has $\xi(S)=n$ \cite[Theorem~2]{NU01}; see also \cite[\S6]{NU21}. The next result is a quantitative version of this argument for
+arbitrary simplices. For a coordinate whose values on the vertices range over an interval $[\alpha,\beta]$ with
+$\alpha<\beta$, call $\beta-\alpha$ the \emph{width} of the coordinate on $S$.
+
+\begin{theorem}\label{thm:even}
+Let $n=2k$ be even, let $S\subset Q_n$, and write $\xi(S)=n+\epsilon$. Then $\epsilon\ge0$, and if
+$\epsilon<1/(k+1)$, every coordinate has a vertex whose value in that coordinate is at distance at least
+\begin{equation}\label{eq:rho}
+\frac{w}{2}\,\rho(\epsilon),\qquad \rho(\epsilon)=\frac{1-(k+1)\epsilon}{k(1-\epsilon/2)},
+\end{equation}
+from both ends of the range, where $w$ is the width of the coordinate on $S$. In particular, if $\xi(S)=n$, every
+coordinate has a vertex value at distance at least $w/n$ from both ends of its range.
+\end{theorem}
+
+\begin{corollary}\label{cor:four}
+Let $S\subset Q_4$. If $\xi(S)\le(19+5\sqrt{13})/9$, then in every coordinate the vertices of $S$ have three values
+pairwise more than $1/6$ of the width apart. If $\|P_S\|\le3(4+\sqrt2)/7$, the same holds with $1/35$ in place of
+$1/6$. In particular these statements hold for every simplex attaining $\xi_4$, respectively $\theta_4$.
+\end{corollary}
+
+The paper is organized as follows. Section~\ref{sec:prism} proves the bound for two-level simplices in a prism,
+Section~\ref{sec:four} proves Theorem~\ref{thm:four} and Corollaries~\ref{cor:zeroone} and~\ref{cor:three}, and
+Section~\ref{sec:even} proves
+Theorem~\ref{thm:even} and Corollary~\ref{cor:four}. Section~\ref{sec:code} describes a short computer check of the
+numerical statements. A table of symbols is at the end.
+
+\section{Two levels in a prism}\label{sec:prism}
+
+In this section the domain is a prism. Let $K\subset\R^{d-1}$ be a compact convex body with nonempty interior that is
+centrally symmetric about the origin, and let $\Pi=K\times[-1,1]\subset\R^d$. Points of $\R^d$ are written $(z,t)$
+with $z\in\R^{d-1}$ and height $t\in\R$. The support function of $K$ is $h_K(a)=\max_{z\in K}a\cdot z$; by symmetry
+$\max_{z\in K}|a\cdot z+c|=h_K(a)+|c|$ for $a\in\R^{d-1}$, $c\in\R$. For a simplex $S\subset\Pi$ we use the
+quantities
+\[
+T(S)=\max_{x\in\Pi}\sum_j|\lambda_j(x)|,\qquad \Xi(S)=(d+1)\max_j\max_{x\in\Pi}\bigl(-\lambda_j(x)\bigr)+1,
+\]
+which are $\|P_S\|$ and $\xi(S)$ for the domain $\Pi$, by the same arguments as for the cube
+\cite[(1.5), (1.10)]{NevskiiSurvey}. Below only the right-hand sides are used. As in Section~\ref{sec:intro},
+$\sum_j|\lambda_j|\ge1+2\max_j(-\lambda_j)$ pointwise, so
+\begin{equation}\label{eq:TXi}
+T(S)\ge1+\frac{2\bigl(\Xi(S)-1\bigr)}{d+1}.
+\end{equation}
+
+\begin{theorem}\label{thm:prism}
+Let $S\subset\Pi$ be a simplex whose $d+1$ vertices lie in the two hyperplanes $t=-1$ and $t=1$, with $m$ vertices
+in one of them and $l=d+1-m$ in the other, where $m\ge l$. Then
+\[
+\Xi(S)\ge1+\frac{(d+1)(m-1)}{m},\qquad\text{and hence}\qquad T(S)\ge3-\frac2m.
+\]
+\end{theorem}
+
+The idea of the proof is simple. The barycentric coordinates belonging to the larger group of vertices sum to zero
+on the opposite face. Each of them has to climb to the value $1$ at its own vertex, which forces its gradient in the
+horizontal directions to be long on average, and since the coordinates in the group sum to zero on the opposite
+face, a long gradient makes one of them very negative somewhere on that face.
+
+\begin{proof}
+Reflecting in the height we may assume that the $m$ vertices $(b_1,-1),\dots,(b_m,-1)$ lie on the bottom and the
+other $l$ on the top. Number the barycentric coordinates so that $\lambda_1,\dots,\lambda_m$ belong to the bottom
+vertices. The affine function $\sum_{i\le m}\lambda_i$ equals $1$ at the bottom vertices and $0$ at the top ones, as
+does $(1-t)/2$; since the vertices are affinely independent,
+\begin{equation}\label{eq:groupsum}
+\sum_{i=1}^m\lambda_i(z,t)=\frac{1-t}{2},\qquad \sum_{j>m}\lambda_j(z,t)=\frac{1+t}{2}.
+\end{equation}
+Write $\lambda_i(z,-1)=a_i\cdot z+d_i$ and $\lambda_i(z,1)=a_i\cdot z+c_i$ for $i\le m$; the linear part in $z$ is the
+same on both hyperplanes because $\lambda_i$ is affine. By \eqref{eq:groupsum} at $t=-1$ and $t=1$,
+\begin{equation}\label{eq:sums}
+\sum_{i=1}^ma_i=0,\qquad \sum_{i=1}^md_i=1,\qquad \sum_{i=1}^mc_i=0.
+\end{equation}
+Since $\lambda_i(b_i,-1)=1$ we have $a_i\cdot b_i+d_i=1$; summing over $i\le m$ and using \eqref{eq:sums} and
+$b_i\in K$,
+\begin{equation}\label{eq:trace}
+m-1=\sum_{i=1}^ma_i\cdot b_i\le\sum_{i=1}^mh_K(a_i).
+\end{equation}
+On the top face, $\max_{z\in K}(-\lambda_i(z,1))=h_K(-a_i)-c_i=h_K(a_i)-c_i$ by symmetry of $K$. Summing over $i\le m$
+with \eqref{eq:sums} and \eqref{eq:trace} gives $\sum_{i\le m}\max_{z}(-\lambda_i(z,1))\ge m-1$, so some $i$ has
+$\max_{z}(-\lambda_i(z,1))\ge(m-1)/m$, and $\Xi(S)\ge1+(d+1)(m-1)/m$. The bound for $T(S)$ follows from
+\eqref{eq:TXi}.
+\end{proof}
+
+\begin{remark}\label{rem:general}
+For a balanced split, $m=(d+1)/2$ with $d$ odd, the bounds of Theorem~\ref{thm:prism} are $d$ and $3-4/(d+1)$, the
+general lower bounds of Nevskii for the cube quoted in Section~\ref{sec:intro}, so for odd $d$ the theorem says
+nothing new about the best case. Both bounds increase with $m$, and the theorem improves on Nevskii's bounds exactly
+when the split is unbalanced, which is always the case in even dimension.
+\end{remark}
+
+\section{The four-cube}\label{sec:four}
+
+We pass from the cube to a prism by restricting to a slab. Work in $[-1,1]^n$, and suppose the last coordinate is
+two-valued on $S$ with values $\alpha<\beta$. Let $Q'=[-1,1]^{n-1}\times[\alpha,\beta]$. Since $Q'\subset[-1,1]^n$,
+the maxima defining $\|P_S\|$ and $\xi(S)$ in \eqref{eq:norm} and \eqref{eq:xi} do not increase when the domain is
+replaced by $Q'$. The affine map $(z,t)\mapsto\bigl(z,(2t-\alpha-\beta)/(\beta-\alpha)\bigr)$ carries $Q'$ onto
+$\Pi=[-1,1]^{n-1}\times[-1,1]$ and $S$ onto a simplex with vertices on the hyperplanes $t=\pm1$, and it carries
+barycentric coordinates to barycentric coordinates. Applying Theorem~\ref{thm:prism} with $K=[-1,1]^{n-1}$ and $d=n$
+gives, for any simplex $S$ in $Q_n$ with a two-valued coordinate of split $m+l$,
+\begin{equation}\label{eq:cubebound}
+\|P_S\|\ge3-\frac2m,\qquad \xi(S)\ge1+\frac{(n+1)(m-1)}{m}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+For $n=4$ and $m=3$, \eqref{eq:cubebound} gives $7/3$ and $13/3$; for $m=4$ it gives $5/2$ and $19/4$. It remains to
+show that the bounds are attained.
+
+\emph{Split $3+2$.} Take $S^*$ in $Q_4=[0,1]^4$, with vertices $0$ and $\one-e_i$. Write a point $x$ as
+$\mu_0\cdot0+\sum_i\mu_i(\one-e_i)$ with $\sum\mu=1$. Then $x_j=M-\mu_j$ with $M=\mu_1+\dots+\mu_4$, and summing over
+$j$ gives $M=(x_1+\dots+x_4)/3$. At a vertex of the cube with $q$ coordinates equal to $1$ this gives
+$\mu_0=1-q/3$ and $\mu_j=q/3-x_j$. The sums $\sum|\mu|$ for $q=0,1,2,3,4$ are $1,\ 7/3,\ 7/3,\ 1,\ 5/3$, so
+$\|P_{S^*}\|=7/3$ by \eqref{eq:norm}. The most negative value of a barycentric coordinate at a vertex of the cube is
+$-2/3$ (at $q=1$), so $\xi(S^*)=5\cdot\frac23+1=13/3$ by \eqref{eq:xi}. These values are also in \eqref{eq:zeroone}.
+Every coordinate of $S^*$ is two-valued with split $3+2$.
+
+\emph{Split $4+1$.} Work in $[-1,1]^4$. Let $s_1,\dots,s_4$ be the four vectors in $\{\pm1\}^3$ whose entries have
+product $+1$, namely $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$, $(-1,-1,1)$, and let $S_{41}$ have vertices $(s_i,-1)$ and
+$(0,0,0,1)$. The last coordinate is two-valued with split $4+1$. One has $s_i\cdot s_i=3$, $s_i\cdot s_j=-1$ for $i\ne
+j$ and $\sum_is_i=0$. The barycentric coordinates are
+\[
+\lambda_i(z,t)=\frac{1-t}{8}+\frac{s_i\cdot z}{4}\quad(1\le i\le4),\qquad \lambda_5(z,t)=\frac{1+t}{2}.
+\]
+Indeed, at the vertex $(s_j,-1)$ the first formula gives $\frac14+\frac34=1$ for $i=j$ and $\frac14-\frac14=0$ for
+$i\ne j$, and at $(0,0,0,1)$ it gives $0$; the second formula is $0$ on the bottom vertices and $1$ at the top one.
+On the top face, $\lambda_i(z,1)=s_i\cdot z/4$. Every $z\in\{\pm1\}^3$ equals $\pm s_j$ for some $j$, and then the
+numbers $|s_i\cdot z|$ are $3,1,1,1$; so $\sum_j|\lambda_j(z,1)|=6/4+1=5/2$, and the most negative coordinate is
+$-3/4$. On the bottom face $\lambda_5=0$ and $\lambda_i(z,-1)=(1+s_i\cdot z)/4$, whose values at $z=\pm s_j$ are
+$1,0,0,0$ or $-\frac12,\frac12,\frac12,\frac12$; the sum of absolute values is at most $2$ and the most negative value
+is $-1/2$. Hence $\|P_{S_{41}}\|=5/2$ and $\xi(S_{41})=5\cdot\frac34+1=19/4$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:zeroone}]
+Let $n=2k$. The split $m+l$ of a two-valued coordinate has $m+l=2k+1$ and $m\ge l$, so $m\ge k+1$. The right-hand sides
+of \eqref{eq:cubebound} increase with $m$, and at $m=k+1$ they are
+\[
+1+\frac{(2k+1)k}{k+1}=2k+\frac{1}{k+1}=n+\frac{2}{n+2},\qquad 3-\frac{2}{k+1}=3-\frac{4}{n+2}.
+\]
+Every coordinate of a $0/1$-simplex is two-valued.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:three}]
+A coordinate cannot take a single value on $S$, since $S$ is nondegenerate. In $Q_4$, a two-valued coordinate has
+split $3+2$ or $4+1$, and Theorem~\ref{thm:four} gives $\|P_S\|\ge7/3$ and $\xi(S)\ge13/3$. In $Q_6$,
+Corollary~\ref{cor:zeroone} gives $\xi(S)\ge25/4$. By \eqref{eq:upper}, $\theta_4<7/3$ and $\xi_4<13/3$, and
+$\xi_6<6.0166<25/4$, so minimizers satisfy the hypothesis.
+\end{proof}
+
+\section{Even dimension}\label{sec:even}
+
+This section proves Theorem~\ref{thm:even}, which replaces the exact centring used in the parity argument by an
+approximate one, and deduces Corollary~\ref{cor:four}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:even}]
+Work in $[-1,1]^n$ and fix a coordinate. Restricting the domain to the slab between the least and the largest value
+of that coordinate on the vertices and rescaling this slab to $[-1,1]^n$, as in Section~\ref{sec:four}, does not
+increase $\xi$ and multiplies distances in that coordinate by $2/w$. Write $\xi=n+\epsilon'$ for the rescaled
+simplex; then $\epsilon'\le\epsilon$, and since $\rho$ is decreasing it suffices to show that the values
+$h_1,\dots,h_{n+1}$ of the coordinate at the vertices $p_1,\dots,p_{n+1}$ of the rescaled simplex, which satisfy
+$\min h_j=-1$ and $\max h_j=1$, include one with $1-|h_j|\ge\rho(\epsilon')$. To keep the notation short we write
+$\epsilon$ for $\epsilon'$ and $S$ for the rescaled simplex in the rest of the proof.
+
+Write $\lambda_j(x)=c_j+a_j\cdot x$ and $g=(\xi(S)-1)/(n+1)$, so that $\lambda_j\ge-g$ on the cube by \eqref{eq:xi}.
+The minimum of $\lambda_j$ on $[-1,1]^n$ is $c_j-\|a_j\|_1$, so $\|a_j\|_1\le c_j+g$. Since
+$1=\lambda_j(p_j)\le c_j+\|a_j\|_1\le2c_j+g$,
+\[
+c_j\ge\frac{1-g}{2}=\frac{1-\epsilon/2}{n+1}.
+\]
+As $\sum_jc_j=\sum_j\lambda_j(0)=1$, summing gives $\epsilon\ge0$ (this is the bound $\xi_n\ge n$). Write
+$c_j=(1-\epsilon/2)/(n+1)+t_j$ with $t_j\ge0$ and $\sum_jt_j=\epsilon/2$. The identity $\sum_j\lambda_j(x)p_j=x$ at
+$x=0$ gives $\sum_jc_jp_j=0$, and in the fixed coordinate $\sum_jc_jh_j=0$. Since $|h_j|\le1$, for $\epsilon<2$,
+\begin{equation}\label{eq:centre}
+\Bigl|\sum_{j=1}^{n+1}h_j\Bigr|=\frac{n+1}{1-\epsilon/2}\Bigl|\sum_jt_jh_j\Bigr|\le\frac{(n+1)\epsilon}{2-\epsilon}.
+\end{equation}
+Now let $n=2k$ and $\rho=\max_j(1-|h_j|)$. Reflecting the coordinate if necessary, at least $k+1$ of the $2k+1$
+values satisfy $h_j\ge0$; let $m\ge k+1$ be their number. Among them is the value $1$. The others with $h_j\ge0$ are
+at least $1-\rho$, and the remaining values are at least $-1$, so
+\[
+\sum_jh_j\ge1+(m-1)(1-\rho)-(2k+1-m)=2m-2k-1-(m-1)\rho\ge1-k\rho,
+\]
+where the last step uses $m\ge k+1$ and $2-\rho>0$. Combining with \eqref{eq:centre}, $1-k\rho\le(2k+1)\epsilon/(2-\epsilon)$,
+which rearranges to $\rho\ge\rho(\epsilon)$. A value $h_j$ with $1-|h_j|=\rho$ is at distance at least $\rho$ from
+both $-1$ and $1$; in the original coordinate this distance is $w\rho/2$. For $\epsilon=0$, $\rho(0)=1/k$ and
+$w\rho/2=w/n$.
+\end{proof}
+
+When $\epsilon=0$, \eqref{eq:centre} says that the centre of gravity of $S$ is the centre of the cube, the fact
+proved in \cite{NU17} that underlies the parity argument of \cite[Theorem~2]{NU01}; Theorem~\ref{thm:even} uses only the approximate version.
+For a coordinate that is two-valued, $\rho=0$ and Theorem~\ref{thm:even} gives $\epsilon\ge1/(k+1)$, that is
+$\xi(S)\ge n+2/(n+2)$, a second proof of the first bound of Corollary~\ref{cor:zeroone}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:four}]
+Here $k=2$ and the width is normalized as in Theorem~\ref{thm:even}. The two ends of the range and a value at
+distance at least $w\rho/2$ from both ends are three values pairwise at least $\rho/2$ of the width apart. If
+$\xi(S)\le(19+5\sqrt{13})/9$, then $\epsilon\le(5\sqrt{13}-17)/9=0.1141\ldots<1/3$, and since $\rho$ is
+decreasing, $\rho(\epsilon)/2\ge0.17430\ldots>1/6$. If $\|P_S\|\le3(4+\sqrt2)/7$, then by \eqref{eq:compare}
+\[
+\xi(S)\le\frac52\Bigl(\frac{3(4+\sqrt2)}{7}-1\Bigr)+1=\frac{39+15\sqrt2}{14},
+\]
+so $\epsilon\le(15\sqrt2-17)/14=0.3009\ldots<1/3$ and $\rho(\epsilon)/2\ge0.028595\ldots>1/35$. Both comparisons with $1/6$ and
+$1/35$ are checked in exact rational arithmetic in Section~\ref{sec:code}; the second has a margin of about
+$2.4\cdot10^{-5}$.
+\end{proof}
+
+\section{Computer check}\label{sec:code}
+
+The script \texttt{check\_two\_level.py} uses only the Python standard library. It computes $\|P_S\|$ and $\xi(S)$ of
+$S^*$ and $S_{41}$ in exact rational arithmetic from \eqref{eq:norm} and \eqref{eq:xi}, and obtains $7/3$, $13/3$,
+$5/2$ and $19/4$. It does the same for the six-dimensional $0/1$-simplex given in the proof of \cite[Theorem~3]{NU01}, which the
+search of \cite[\S4]{NU01} shows to minimize $\xi$ over $0/1$-simplices, and obtains $\|P_S\|=3$ and $\xi(S)=25/4$, the bound of Corollary~\ref{cor:zeroone}; every coordinate of that
+simplex has split $4+3$. For the triangle with vertices $(0,0)$, $(1,0)$, $(1/2,1)$ in $Q_2$, whose second coordinate
+has split $2+1$, it obtains $\|P_S\|=2$ and $\xi(S)=5/2$, the two bounds of \eqref{eq:cubebound} for $m=2$. It evaluates both bounds of \eqref{eq:cubebound} on $2\cdot10^4$ random perturbations of each of
+$S^*$ and $S_{41}$ of size between $10^{-6}$ and $10^{-1}$ that keep the last coordinate two-valued; the smallest
+slack observed is about $4\cdot10^{-7}$ and none is negative. Finally it encloses $\sqrt2$ and $\sqrt{13}$ from above
+by integer square roots and verifies the two inequalities of Corollary~\ref{cor:four} with rational numbers. The
+perturbation test is a consistency check only; the proofs do not depend on it.
+
+\section{Open questions}\label{sec:open}
+
+Theorem~\ref{thm:four} settles the four-dimensional problem on the class of simplices with a two-valued coordinate,
+and Corollaries~\ref{cor:three} and~\ref{cor:four} say that optimal simplices are far from this class. The exact values
+of $\theta_4$ and $\xi_4$ remain open, as does the question whether $\xi_n=n$ for some even $n$. The bound
+$\xi_n'\ge n+2/(n+2)$ of Corollary~\ref{cor:zeroone} is an equality for $n=4$ and $n=6$ but not for $n=2$, where
+$\xi_2'=4$ \cite[\S4]{NU01}, \cite[\S5]{NU21}; for $n=2$ the bound $1+(n+1)(m-1)/m=5/2$ of the wider class is
+attained by the triangle with vertices $(0,0)$, $(1,0)$, $(1/2,1)$, which is not a $0/1$-simplex. We do not know whether $\xi_n'=n+2/(n+2)$ for every even $n\ge4$. A natural next case
+is the class of simplices in $Q_4$ with a coordinate taking exactly three values; Corollary~\ref{cor:four} shows that in
+every coordinate of an optimal simplex three of the values are spread across the range.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 a Codex agent (OpenAI) proposed the bounds of Theorem~\ref{thm:prism}, the examples $S^*$ and
+$S_{41}$ as extremal in the two-valued classes, and the inequality \eqref{eq:centre} with its consequence in even
+dimension, with proof sketches and a computer check. The agent worked from a catalogue of questions on simplices in a cube, one
+question at a time, and its notes and checks were recorded in the shared memory described above, from which Claude
+took them. One Claude Opus~5.5 agent (Anthropic), working in Claude Code, checked and completed the proofs, compared the
+results with the literature, rewrote the computer check, ran it, and wrote the paper. A second, independent Claude
+Opus~5.5 session then read the manuscript and re-derived the proofs of Theorem~\ref{thm:prism} and Section~\ref{sec:even}
+by hand. The only computations are the Python
+script of Section~\ref{sec:code}; no formal proof assistant was used. The result of \cite{NU17} is used as stated in \cite{NU01}. The author directed the work and is responsible for the content of the paper and for
+decisions concerning its dissemination.
+
+The following are due to others and are used, not reproved: the formulas \eqref{eq:norm}, \eqref{eq:xi} and
+\eqref{eq:compare}, the lower bounds $\xi_n\ge n$ and $\theta_n\ge3-4/(n+1)$ (Nevskii); the upper bounds
+\eqref{eq:upper} and $\xi_6<6.0166$, the values of $\theta_n'$ and $\xi_n'$ for $n\le7$, among them \eqref{eq:zeroone},
+together with the extremal simplices for $n=4$ and $n=6$, the centre-of-gravity property of simplices with $\xi(S)=n$
+and the parity argument for $0/1$-simplices (Nevskii and Ukhalov). New here are Theorem~\ref{thm:prism}, the lower
+bounds for simplices with a two-valued coordinate in Theorem~\ref{thm:four} and Corollary~\ref{cor:zeroone}, the
+values for the split $4+1$, Corollary~\ref{cor:three}, Theorem~\ref{thm:even} and Corollary~\ref{cor:four}.
+
+\section*{Code and data availability}
+No data were used. The script described in Section~\ref{sec:code} and its output are in the folder \texttt{code} of
+the repository that holds this paper.
+
+\section*{Table of symbols}
+
+\begin{center}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.56\textwidth}p{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+$Q_n$ & the cube $[0,1]^n$ (or $[-1,1]^n$ after an affine change) & \S\ref{sec:intro}\\
+$\lambda_j$ & barycentric coordinates of a simplex & \S\ref{sec:intro}\\
+$P_S$, $\|P_S\|$ & interpolation projector with nodes at the vertices of $S$; its norm & \eqref{eq:norm}\\
+$\xi(S)$ & absorption index of the cube by $S$ & \eqref{eq:xi}\\
+$\theta_n$, $\xi_n$ & minima of $\|P_S\|$ and $\xi(S)$ over $S\subset Q_n$ & \S\ref{sec:intro}\\
+$\theta_n'$, $\xi_n'$ & the same minima over $0/1$-simplices & \eqref{eq:zeroone}\\
+$\one$, $e_i$ & all-ones vector; standard basis vector & \S\ref{sec:intro}\\
+$S^*$, $S_{41}$ & extremal simplices for the splits $3+2$ and $4+1$ & \S\ref{sec:intro}, \S\ref{sec:four}\\
+$m$, $l$ & split of a two-valued coordinate, $m\ge l$ & \S\ref{sec:intro}\\
+$w$ & width of a coordinate on $S$ & \S\ref{sec:intro}\\
+$\epsilon$, $\rho(\epsilon)$, $k$ & $\xi(S)-n$; the bound \eqref{eq:rho}; $n/2$ & Theorem~\ref{thm:even}\\
+$K$, $\Pi$, $h_K$ & symmetric body, prism $K\times[-1,1]$, support function & \S\ref{sec:prism}\\
+$(z,t)$ & horizontal part and height of a point of $\R^d$ & \S\ref{sec:prism}\\
+$T(S)$, $\Xi(S)$ & norm and absorption expressions on $\Pi$ & \S\ref{sec:prism}\\
+$a_i$, $c_i$, $d_i$, $b_i$ & linear part and constants of $\lambda_i$ on the two faces; bottom vertices & \S\ref{sec:prism}\\
+$s_i$ & sign vectors in $\{\pm1\}^3$ with product $+1$ & \S\ref{sec:four}\\
+$g$, $c_j$, $t_j$, $h_j$, $p_j$ & $(\xi-1)/(n+1)$; $\lambda_j(0)$; its excess; vertex values; vertices & \S\ref{sec:even}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+
+\bibitem{NevskiiSurvey}
+M.~Nevskii, Geometric estimates in linear interpolation on a cube and a ball, 2024,
+\href{https://arxiv.org/abs/2402.11611}{arXiv:2402.11611}.
+
+\bibitem{Nevskii2012}
+M.~V.~Nevskii, \emph{Geometric estimates in polynomial interpolation}, Yaroslavl State University, Yaroslavl, 2012
+(in Russian).
+
+\bibitem{NU01}
+M.~V.~Nevskii and A.~Yu.~Ukhalov, Some properties of $0/1$-simplices, \emph{Izv. Saratov Univ. Math. Mech.
+Inform.} \textbf{18} (2018), no.~3, 305--315, \url{https://doi.org/10.18500/1816-9791-2018-18-3-305-315}.
+
+\bibitem{NU17}
+M.~V.~Nevskii and A.~Yu.~Ukhalov, On $n$-dimensional simplices satisfying inclusions $S\subset[0,1]^n\subset nS$,
+\emph{Model. Anal. Inform. Sist.} \textbf{24} (2017), no.~5, 578--595,
+\url{https://doi.org/10.18255/1818-1015-2017-5-578-595}.
+
+\bibitem{NU21}
+M.~Nevskii and A.~Ukhalov, Estimates for interpolation projectors and related problems in computational geometry,
+2021, \href{https://arxiv.org/abs/2108.00880}{arXiv:2108.00880}.
+
+\bibitem{PerfectSimplices} Y.~Shmalo, Perfect simplices in odd-dimensional cubes and the strictness threshold for
+linear interpolation, 2026, \url{https://doi.org/10.5281/zenodo.24708268}; source at
+\url{https://github.com/yspennstate/perfect-simplices-odd-dimensional-cubes/tree/v1.1}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,11 @@
+3+2 simplex in [0,1]^4: norm 7/3  absorption 13/3
+4+1 simplex in [-1,1]^4: norm 5/2  absorption 19/4
+six-dimensional 0/1 simplex: splits [4, 4, 4, 4, 4, 4]  norm 3  absorption 25/4
+triangle (0,0),(1,0),(1/2,1) in [0,1]^2: norm 2  absorption 5/2
+perturbations near S32 (split 3+2, m=3) and near S41 (split 4+1, m=4):
+  min of norm - (3-2/m):             {3: '3.72e-07', 4: '5.15e-07'}
+  min of absorption - (1+5(m-1)/m):  {3: '5.82e-07', 4: '8.39e-07'}
+3(4+sqrt2)/7 < 2.320377 < 7/3;  (19+5sqrt13)/9 < 4.114195 < 13/3
+separation fraction from the xi_4 bound    >= 0.174306, exceeds 1/6 by more than 7.639e-03
+separation fraction from the theta_4 bound >= 0.028595, exceeds 1/35 by more than 2.405e-05
+PASS
