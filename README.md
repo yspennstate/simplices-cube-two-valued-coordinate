@@ -3,6 +3,8 @@
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
 Engineering, The Hebrew University of Jerusalem.
 
+Zenodo: https://doi.org/10.5281/zenodo.24751343
+
 For a simplex S in the cube Q_n, let xi(S) be the absorption index of Q_n by S and ||P_S|| the norm of the linear
 interpolation projector at the vertices of S. We show that if the vertices of S take only two values in some
 coordinate, m >= (n+1)/2 of them sharing one of the values, then xi(S) >= 1 + (n+1)(m-1)/m, and hence
